@@ -41,8 +41,8 @@ Parameters
      - 48.55mm × 23.71mm
    * - Outline dimensions(screen only)
      - 59.2mm × 29.2mm × 1.05mm
-   * - Operating voltage
-     - 3.3V/5V(5V is required for power supply and signal)
+   * - VCC supply
+     - 3.3 V for ESP32 and Raspberry Pi. 5 V for Arduino UNO and Mega 2560.
    * - Communication interface
      - SPI
    * - Dot pitch

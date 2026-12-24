@@ -1,0 +1,79 @@
+.. _esp32:
+
+Working With ESP32
+==================
+
+Hardware Connection
+-------------------
+
+Use the 8-pin cable to connect the e-Paper HAT to a classic ESP32
+development board. Disconnect USB power before wiring.
+
+.. list-table:: Pin Correspondence Table
+   :header-rows: 1
+   :widths: 20 25 55
+
+   * - e-Paper
+     - ESP32
+     - Function
+   * - VCC
+     - 3V3
+     - 3.3 V power
+   * - GND
+     - GND
+     - Ground
+   * - DIN
+     - GPIO23
+     - Default VSPI data output (MOSI)
+   * - CLK
+     - GPIO18
+     - Default VSPI clock (SCK)
+   * - CS
+     - GPIO4
+     - Chip select
+   * - DC
+     - GPIO25
+     - Data or command select
+   * - RST
+     - GPIO26
+     - Display reset
+   * - BUSY
+     - GPIO27
+     - Display busy signal
+
+The sketch sets CS, DC, RST, and BUSY in ``epdif.h``. Leave MISO
+unconnected.
+
+Install Arduino IDE
+-------------------
+
+#. Install Arduino IDE 2.x. See :ref:`install_arduino_ide`.
+#. Open **Preferences** and add the following URL to **Additional Boards Manager URLs**.
+
+   .. code-block:: text
+
+      https://espressif.github.io/arduino-esp32/package_esp32_index.json
+
+#. Open **Tools > Board > Boards Manager**, search for ``esp32``, and
+   install **esp32 by Espressif Systems**.
+
+For more details, see the `Arduino-ESP32 installation guide
+<https://docs.espressif.com/projects/arduino-esp32/en/latest/installing.html>`_.
+
+Run the Demo
+------------
+
+#. `Download the example code <https://codeload.github.com/lafvintech/LAFVIN-2.13inch-ePaper-HAT/zip/refs/heads/main>`_
+   and extract the archive.
+#. Open ``esp32/epd2in13_V4/epd2in13_V4.ino`` in Arduino IDE.
+#. Connect the ESP32 to your computer with a USB data cable.
+#. In **Tools > Board**, select your ESP32 board. For a generic classic ESP32
+   development board, select **ESP32 Dev Module**.
+#. In **Tools > Port**, select the ESP32 port, then click **Upload**.
+
+The demo uses fast refresh for the star image, then switches to full refresh
+for the title, weather information, progress bar, and ``Ready to use`` screen.
+The final screen stays visible when the display goes to sleep.
+
+Open **Tools > Serial Monitor** at ``115200`` baud to follow the demo. Press the
+ESP32 reset button to run it again and see the startup messages.

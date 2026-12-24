@@ -8,6 +8,8 @@ Hardware Connection
 
 Insert the e-Paper HAT directly into the Raspberry Pi 40-pin GPIO header, and make sure all pins are aligned correctly before powering on.
 
+If you use the 8-pin cable, connect the HAT's VCC to a 3.3 V power pin and GND to a ground pin on the Raspberry Pi.
+
 .. .. image:: img/rpi_pin.jpg
 
 .. .. image:: img/rpi_zero_pin.png
