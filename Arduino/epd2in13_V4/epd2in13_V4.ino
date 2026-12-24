@@ -33,28 +33,28 @@ void setup()
   epd.Init(FULL);
   Paint paint(image, epd.bufwidth*8, epd.bufheight);    //width should be the multiple of 8
 
-  // 第一屏：显示标题和图标
+  // Display the title on the first screen.
   paint.Clear(UNCOLORED);
   paint.DrawStringAt(20, 15, "Smart Display", &Font12, COLORED);
-  // 添加一个简单的边框
+  // Draw a simple border.
   paint.DrawRectangle(5, 5, 115, 35, COLORED);
   epd.Display1(image);
   delay(1500);
   
-  // 第二屏：绘制天气信息
+  // Display the weather information on the second screen.
   paint.Clear(UNCOLORED);
   paint.DrawStringAt(10, 5, "Weather:", &Font12, COLORED);
   paint.DrawStringAt(10, 25, "Sun 26C", &Font12, COLORED);
   
-  // 绘制优化的太阳图标
+  // Draw the sun icon.
   int centerX = 90;
   int centerY = 20;
   int radius = 8;
   
-  // 绘制太阳中心
+  // Draw the center of the sun.
   paint.DrawFilledCircle(centerX, centerY, radius, COLORED);
   
-  // 绘制太阳光芒 - 更长的光线
+  // Draw the longer rays.
   for(int i = 0; i < 8; i++) {
     float angle = i * PI / 4;
     int x1 = centerX + cos(angle) * (radius + 2);
@@ -64,7 +64,7 @@ void setup()
     paint.DrawLine(x1, y1, x2, y2, COLORED);
   }
   
-  // 绘制额外的较短光线，使太阳看起来更生动
+  // Add shorter rays between the longer ones.
   for(int i = 0; i < 8; i++) {
     float angle = i * PI / 4 + PI / 8;
     int x1 = centerX + cos(angle) * (radius + 2);
@@ -77,7 +77,7 @@ void setup()
   epd.Display1(image);
   delay(1500);
 
-  // 第三屏：绘制一个简单的进度条动画
+  // Show a simple progress bar animation on the third screen.
   paint.Clear(UNCOLORED);
   paint.DrawStringAt(15, 5, "System Init...", &Font12, COLORED);
   paint.DrawRectangle(10, 25, 110, 35, COLORED);
@@ -87,7 +87,7 @@ void setup()
     delay(300);
   }
   
-  // 第四屏：显示完成信息和装饰图案
+  // Display the completion message on the fourth screen.
   paint.Clear(UNCOLORED);
   paint.DrawStringAt(20, 15, "Ready to use", &Font12, COLORED);
   epd.Display1(image);
